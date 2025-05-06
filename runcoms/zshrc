@@ -157,8 +157,24 @@ if [ -f '/Users/jeep/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/
 if [ -f '/Users/jeep/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/jeep/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 
 # Use 1password ssh agent
-export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+#export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
 alias awsume=". $(asdf which awsume)"
 
 export ITERM_ENABLE_SHELL_INTEGRATION_WITH_TMUX=YES
+
+# setup golang
+. ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
+
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/jeep/.docker/completions $fpath)
+autoload -Uz compinit
+compinit
+# End of Docker CLI completions
+#
+
+## [Completion]
+## Completion scripts setup. Remove the following line to uninstall
+[[ -f /Users/jeep/.dart-cli-completion/zsh-config.zsh ]] && . /Users/jeep/.dart-cli-completion/zsh-config.zsh || true
+## [/Completion]
+
