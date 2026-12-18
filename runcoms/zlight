@@ -5,9 +5,6 @@
 
 [[ "${ZSH_LIGHT_THEME:-1}" == 0 ]] && return
 
-# Tell apps (vim, less, etc.) the background is light.
-export COLORFGBG='0;15'
-
 # 256-color picks that stay readable on white.
 _l_dim='%F{244}'     # replaces white (7) — separators, "...", untracked
 _l_yel='%F{130}'     # replaces yellow (3) — hostname, commit, unmerged
