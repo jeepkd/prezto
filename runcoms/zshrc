@@ -9,6 +9,9 @@ if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
 fi
 
+# Light-background color overrides (set ZSH_LIGHT_THEME=0 to disable).
+[[ -s "${ZDOTDIR:-$HOME}/.zprezto/runcoms/zlight" ]] && source "${ZDOTDIR:-$HOME}/.zprezto/runcoms/zlight"
+
 # Customize to your needs...
 alias gl='git log --topo-order --branches --remotes --tags --graph --pretty=format:"${_git_log_oneline_format}"'
 alias gl='git log --branches --remotes --tags --graph --oneline --decorate'
@@ -159,7 +162,7 @@ if [ -f '/Users/jeep/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/
 # Use 1password ssh agent
 #export SSH_AUTH_SOCK=~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
-alias awsume=". $(asdf which awsume)"
+#alias awsume=". $(asdf which awsume)"
 
 export ITERM_ENABLE_SHELL_INTEGRATION_WITH_TMUX=YES
 
@@ -178,3 +181,23 @@ compinit
 [[ -f /Users/jeep/.dart-cli-completion/zsh-config.zsh ]] && . /Users/jeep/.dart-cli-completion/zsh-config.zsh || true
 ## [/Completion]
 
+
+# Added by Antigravity
+export PATH="/Users/jeep/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/jeep/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity
+export PATH="/Users/jeep/.antigravity/antigravity/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/jeep/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# bun completions
+[ -s "/Users/jeep/.bun/_bun" ] && source "/Users/jeep/.bun/_bun"
+
+# opencode
+export PATH=/Users/jeep/.opencode/bin:$PATH
+# Added by Kiro CLI
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="${PATH:+$PATH:}$HOME/.local/bin" ;; esac

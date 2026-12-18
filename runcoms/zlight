@@ -1,0 +1,57 @@
+#
+# Light-background overrides for Prezto (sorin prompt).
+# Sourced from ~/.zshrc right after Prezto init. Disable with: export ZSH_LIGHT_THEME=0
+#
+
+[[ "${ZSH_LIGHT_THEME:-1}" == 0 ]] && return
+
+# Tell apps (vim, less, etc.) the background is light.
+export COLORFGBG='0;15'
+
+# 256-color picks that stay readable on white.
+_l_dim='%F{244}'     # replaces white (7) — separators, "...", untracked
+_l_yel='%F{130}'     # replaces yellow (3) — hostname, commit, unmerged
+_l_mag='%F{91}'      # replaces bright magenta (13) — ahead/behind/position
+_l_red='%F{160}'     # replaces bright red (9)
+
+# Prompt strings (already built by prompt_sorin_setup).
+for _v in PROMPT RPROMPT; do
+  local _s=${(P)_v}
+  _s=${_s//'%F{7}'/$_l_dim}
+  _s=${_s//'%F{3}'/$_l_yel}
+  _s=${_s//'%F{9}'/$_l_red}
+  _s=${_s//'%F{13}'/$_l_mag}
+  typeset -g $_v=$_s
+done
+unset _v _s
+
+# Editor / vi-mode indicators.
+zstyle ':prezto:module:editor:info:completing' format "%B${_l_dim}...%f%b"
+zstyle ':prezto:module:editor:info:keymap:primary' format " %B%F{1}❯${_l_yel}❯%F{2}❯%f%b"
+zstyle ':prezto:module:editor:info:keymap:primary:overwrite' format " ${_l_yel}♺%f"
+zstyle ':prezto:module:editor:info:keymap:alternate' format " %B%F{2}❮${_l_yel}❮%F{1}❮%f%b"
+editor-info 2>/dev/null
+
+# Git info (re-read by git-info on every prompt).
+zstyle ':prezto:module:git:info:action' format "${_l_dim}:%f%%B${_l_red}%s%f%%b"
+zstyle ':prezto:module:git:info:ahead' format " %%B${_l_mag}⬆%f%%b"
+zstyle ':prezto:module:git:info:behind' format " %%B${_l_mag}⬇%f%%b"
+zstyle ':prezto:module:git:info:branch' format ' %%B%F{28}%b%f%%b'
+zstyle ':prezto:module:git:info:commit' format " %%B${_l_yel}%.7c%f%%b"
+zstyle ':prezto:module:git:info:position' format " %%B${_l_mag}%p%f%%b"
+zstyle ':prezto:module:git:info:unmerged' format " %%B${_l_yel}═%f%%b"
+zstyle ':prezto:module:git:info:untracked' format " %%B${_l_dim}◼%f%%b"
+zstyle ':prezto:module:python:info:virtualenv' format "%f${_l_yel}(%v)${_l_dim} "
+
+unset _l_dim _l_yel _l_mag _l_red
+
+# ls: drop bright cyan/yellow (BSD) and yellow (GNU) for darker variants.
+export LSCOLORS='exfxcxdxbxegedabagacad'
+export LS_COLORS='di=34:ln=35:so=32:pi=33:ex=31:bd=34;46:cd=34;43:su=30;41:sg=30;46:tw=30;42:ow=30;43:'
+zstyle ':completion:*:default' list-colors ${(s.:.)LS_COLORS}
+
+# Autosuggestions: mid-gray instead of bright-black.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=246'
+
+# fzf light palette (keeps any options you already set).
+export FZF_DEFAULT_OPTS="--color=light ${FZF_DEFAULT_OPTS}"
